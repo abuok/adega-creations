@@ -1,0 +1,192 @@
+/* app/globals.css */
+/* ─────────────────────────────────────────────────────────────
+   Global styles, Tailwind directives, and custom CSS variables.
+   ───────────────────────────────────────────────────────────── */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-cormorant: 'Cormorant Garamond', serif;
+    --font-jost: 'Jost', sans-serif;
+    
+    /* Antiquities materials palette */
+    --color-bronze: #8B6B52;
+    --color-patina: #4D8B75;
+    --color-terracotta: #CF6B53;
+    --color-lapis: #3068FF;
+    --color-agedgold: #C47330;
+    --color-royalpurple: #8020EE;
+    --color-obsidian: #202020;
+    --color-parchment: #CDB090;
+    --color-cinnabar: #E02020;
+    --color-malachite: #20E080;
+    --color-amber: #F0B850;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #FFFBF5;
+    min-height: 100vh;
+  }
+
+  /* Elegant scrollbar with bronze patina */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #EBE0CC; }
+  ::-webkit-scrollbar-thumb { 
+    background: linear-gradient(180deg, var(--color-bronze) 0%, var(--color-terracotta) 100%);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-terracotta); }
+}
+
+@layer components {
+  /* Antiquities-inspired gradient backgrounds */
+  .bg-premium-gradient {
+    background: linear-gradient(135deg, #202020 0%, #303030 50%, #202020 100%);
+  }
+  
+  .bg-bronze-gradient {
+    background: linear-gradient(135deg, #8B6B52 0%, #C47330 50%, #8B6B52 100%);
+  }
+  
+  .bg-terracotta-gradient {
+    background: linear-gradient(135deg, #CF6B53 0%, #F0B850 50%, #CF6B53 100%);
+  }
+  
+  .bg-parchment-gradient {
+    background: linear-gradient(180deg, #FFFBF5 0%, #EBE0CC 100%);
+  }
+  
+  .bg-patina-gradient {
+    background: linear-gradient(135deg, #4D8B75 0%, #20E080 50%, #4D8B75 100%);
+  }
+  
+  .bg-lapis-gradient {
+    background: linear-gradient(135deg, #3068FF 0%, #6090FF 50%, #3068FF 100%);
+  }
+
+  /* Premium button styles with antiquities materials */
+  .btn-premium {
+    background: linear-gradient(135deg, var(--color-agedgold) 0%, var(--color-bronze) 100%);
+    color: #FFFBF5;
+    padding: 12px 32px;
+    border-radius: 2px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(196, 115, 48, 0.3);
+  }
+  
+  .btn-premium:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(196, 115, 48, 0.4);
+  }
+
+  /* Elegant card shadows with depth */
+  .shadow-premium {
+    box-shadow: 0 2px 12px rgba(139, 107, 82, 0.06), 0 1px 2px rgba(139, 107, 82, 0.04);
+  }
+  
+  .shadow-premium-hover {
+    box-shadow: 0 4px 20px rgba(139, 107, 82, 0.1), 0 2px 4px rgba(139, 107, 82, 0.06);
+  }
+
+  /* Decorative borders with antiquities materials */
+  .border-bronze {
+    border-color: var(--color-bronze);
+  }
+  
+  .border-patina {
+    border-color: var(--color-patina);
+  }
+  
+  .border-terracotta {
+    border-color: var(--color-terracotta);
+  }
+  
+  .border-elegant {
+    border: 1px solid rgba(139, 107, 82, 0.3);
+  }
+}
+
+@layer utilities {
+  /* Font family utilities */
+  .font-cormorant { font-family: var(--font-cormorant); }
+  .font-jost      { font-family: var(--font-jost); }
+
+  /* Text colors with antiquities materials */
+  .text-bronze { color: var(--color-bronze); }
+  .text-patina { color: var(--color-patina); }
+  .text-terracotta { color: var(--color-terracotta); }
+  .text-lapis { color: var(--color-lapis); }
+  .text-agedgold { color: var(--color-agedgold); }
+  .text-royalpurple { color: var(--color-royalpurple); }
+  .text-obsidian { color: var(--color-obsidian); }
+  .text-parchment { color: var(--color-parchment); }
+  .text-cinnabar { color: var(--color-cinnabar); }
+  .text-malachite { color: var(--color-malachite); }
+  .text-amber { color: var(--color-amber); }
+  
+  /* Legacy colors for compatibility */
+  .text-gold { color: var(--color-agedgold); }
+  .text-gold-dark { color: var(--color-bronze); }
+  .text-burgundy { color: var(--color-royalpurple); }
+  .text-charcoal { color: var(--color-obsidian); }
+  .text-sage { color: var(--color-patina); }
+
+  /* Background colors with antiquities materials */
+  .bg-parchment { background-color: #FFFBF5; }
+  .bg-bronze { background-color: var(--color-bronze); }
+  .bg-terracotta { background-color: var(--color-terracotta); }
+  .bg-obsidian { background-color: var(--color-obsidian); }
+  
+  /* Legacy colors for compatibility */
+  .bg-cream { background-color: #FFFBF5; }
+  .bg-gold { background-color: var(--color-agedgold); }
+  .bg-charcoal { background-color: var(--color-obsidian); }
+
+  /* Enhanced animations */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease forwards;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Staggered animation delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-600 { animation-delay: 600ms; }
+  .delay-700 { animation-delay: 700ms; }
+}
