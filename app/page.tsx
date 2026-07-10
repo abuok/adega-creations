@@ -25,6 +25,8 @@ async function getAvailableInventory(): Promise<InventoryItem[]> {
         description: 'Forged in the imperial workshops of the Song Dynasty, this magnificent bronze vessel bears the elegant geometric patterns that characterized the aesthetic refinement of an era renowned for its artistic sophistication. The rich, deep patina — developed over eight centuries of careful preservation — tells the story of countless hands that have held this sacred object, each leaving their trace in the living surface of the metal. The vessel\'s perfect proportions and the subtle harmony of its decorative elements speak to the mastery of artisans who understood that true beauty lies in the balance between form and function.',
         image_url: null,
         status: 'Available',
+        stock_status: 'In Stock',
+        stock_quantity: 1,
         created_at: new Date().toISOString()
       },
       {
@@ -33,6 +35,8 @@ async function getAvailableInventory(): Promise<InventoryItem[]> {
         description: 'Carved from the dense, seasoned hardwood of the indigenous Molave tree, this ceremonial mask represents the spiritual bridge between the living and the ancestral realm. The original mineral pigments — ochre from the earth, charcoal from sacred fires — remain remarkably vibrant, a testament to the ritual significance that has preserved this piece through generations. The mask\'s elongated features and almond-shaped eyes reflect the distinctive artistic language of a culture that understood the power of transformation and the eternal presence of those who came before.',
         image_url: null,
         status: 'Available',
+        stock_status: 'In Stock',
+        stock_quantity: 1,
         created_at: new Date().toISOString()
       },
       {
@@ -41,6 +45,8 @@ async function getAvailableInventory(): Promise<InventoryItem[]> {
         description: 'This exquisite porcelain vessel embodies the pinnacle of ceramic achievement during one of China\'s most celebrated dynasties. The cobalt blue pigment — imported at great cost from Persia — dances across the pristine white surface in intricate dragon motifs, each scale and flame rendered with breathtaking precision. The glaze, still flawless after five centuries, captures light in a way that seems to make the dragons come alive, their forms undulating across the curved surface like creatures swimming in an eternal celestial river.',
         image_url: null,
         status: 'Available',
+        stock_status: 'Limited',
+        stock_quantity: 2,
         created_at: new Date().toISOString()
       },
       {
@@ -49,6 +55,8 @@ async function getAvailableInventory(): Promise<InventoryItem[]> {
         description: 'A collection of silver denarii spanning three centuries of Roman imperial history, each coin a miniature masterpiece bearing the profiles of emperors who shaped the Western world. The silver surfaces, worn smooth by countless hands that used them in commerce, carry the ghostly imprints of fingers long turned to dust. These are not merely currency — they are the fingerprints of history, tangible connections to the soldiers, merchants, and citizens whose daily lives were conducted through the exchange of these precious metal discs.',
         image_url: null,
         status: 'Available',
+        stock_status: 'In Stock',
+        stock_quantity: 5,
         created_at: new Date().toISOString()
       },
       {
@@ -57,6 +65,8 @@ async function getAvailableInventory(): Promise<InventoryItem[]> {
         description: 'This surviving fragment of Byzantine silk represents the luxurious textile arts that once clothed emperors and high ecclesiastics. The intricate weave — featuring the distinctive grape motifs and interlaced patterns that characterized Byzantine iconography — demonstrates the extraordinary skill of artisans in the imperial workshops. The deep red and gold threads, still vibrant after more than a millennium, were dyed using precious cochineal and actual gold leaf, a testament to the immense value placed on these textiles in an era where silk was literally worth its weight in gold.',
         image_url: null,
         status: 'Available',
+        stock_status: 'Limited',
+        stock_quantity: 1,
         created_at: new Date().toISOString()
       },
       {
@@ -65,6 +75,8 @@ async function getAvailableInventory(): Promise<InventoryItem[]> {
         description: 'A remarkable collection of faience amulets spanning the Old, Middle, and New Kingdoms, each piece a miniature prayer in material form. The turquoise glaze — the color of rebirth and eternal life — was achieved through a complex alchemical process known only to the most skilled Egyptian craftsmen. These amulets, shaped as scarabs, eyes of Horus, and protective deities, were once worn by individuals seeking divine protection, their magical properties activated through ritual and faith. Today, they serve as powerful reminders of a civilization that believed deeply in the power of symbols to shape reality.',
         image_url: null,
         status: 'Available',
+        stock_status: 'In Stock',
+        stock_quantity: 10,
         created_at: new Date().toISOString()
       },
       {
@@ -73,6 +85,8 @@ async function getAvailableInventory(): Promise<InventoryItem[]> {
         description: 'This drinking cup, or kylix, represents the height of Athenian ceramic art during the golden age of the 5th century BCE. The red-figure technique — which allowed for greater detail and naturalism than earlier black-figure methods — depicts a scene of symposiasts engaged in philosophical discourse, their graceful forms captured in the moment of intellectual exchange. The vessel\'s elegant proportions and the subtle tension in the painted figures reflect the Greek understanding that beauty and meaning are inseparable, that art should elevate both the eye and the mind.',
         image_url: null,
         status: 'Available',
+        stock_status: 'Out of Stock',
+        stock_quantity: 0,
         created_at: new Date().toISOString()
       }
     ];
