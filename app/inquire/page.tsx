@@ -3,11 +3,11 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { supabase } from "@/lib/supabase"
+import { createBrowserClient } from "@/lib/supabase"
 import { useRfqCart } from "@/context/RfqCartContext"
 
 export default function InquirePage() {
-  const { items, removeItem, clearCart } = useRfqCart()
+  const { items, removeItem, updateQuantity, clearCart } = useRfqCart()
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [location, setLocation] = useState("")
@@ -20,6 +20,17 @@ export default function InquirePage() {
     setSubmitting(true)
     setError(null)
 
+    const supabase = createBrowserClient()
+    if (!supabase) {
+      console.error("Supabase client is null. isDemoMode:", process.env.NEXT_PUBLIC_SUPABASE_URL)
+      setError("Database connection not available. Please check your configuration.")
+      setSubmitting(false)
+      return
+    }
+
+    console.log("Attempting to submit inquiry with items:", items.length)
+    console.log("Supabase URL:", process.env.NEXT_PUBLIC_SUPABASE_URL)
+
     // 1) Create the inquiry row and get its id back.
     const { data: inquiry, error: inqErr } = await supabase
       .from("inquiries")
@@ -31,18 +42,23 @@ export default function InquirePage() {
       .select("id")
       .single()
 
+    console.log("Inquiry result:", { inquiry, inqErr })
+
     if (inqErr || !inquiry) {
-      setError("Something went wrong. Please try again.")
+      console.error("Inquiry error:", inqErr)
+      setError(`Error: ${inqErr?.message || "Something went wrong. Please try again."}`)
       setSubmitting(false)
       return
     }
 
-    // 2) Link each selected item to the inquiry.
-    const rows = items.map((i) => ({ inquiry_id: inquiry.id, item_id: i.id }))
+    // 2) Link each selected item to the inquiry with quantities.
+    const rows = items.map((i) => ({ inquiry_id: inquiry.id, item_id: i.id, quantity: i.quantity }))
+    console.log("Linking items:", rows)
     const { error: linkErr } = await supabase.from("inquiry_items").insert(rows)
 
     if (linkErr) {
-      setError("Your details were saved but items failed to attach.")
+      console.error("Link error:", linkErr)
+      setError(`Error: ${linkErr.message || "Your details were saved but items failed to attach."}`)
       setSubmitting(false)
       return
     }
@@ -132,6 +148,25 @@ export default function InquirePage() {
                     >
                       ×
                     </button>
+                    <div className="absolute bottom-2 left-2 right-2 bg-white/90 backdrop-blur-sm rounded px-2 py-1 flex items-center justify-between">
+                      <span className="text-xs font-jost text-obsidian truncate">Qty: {i.quantity}</span>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(i.id, Math.max(1, i.quantity - 1))}
+                          className="w-5 h-5 rounded bg-bronze/10 text-bronze text-xs hover:bg-bronze/20 transition-colors"
+                        >
+                          −
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(i.id, i.quantity + 1)}
+                          className="w-5 h-5 rounded bg-bronze/10 text-bronze text-xs hover:bg-bronze/20 transition-colors"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
                   </li>
                 ))}
               </ul>

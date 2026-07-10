@@ -1,7 +1,7 @@
 "use client"
 // app/admin/inbox/page.tsx
 import { useEffect, useState } from "react"
-import { supabase } from "@/lib/supabase"
+import { createBrowserClient } from "@/lib/supabase"
 
 type InboxRow = {
   id: string
@@ -18,6 +18,9 @@ export default function InboxPage() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    const supabase = createBrowserClient()
+    if (!supabase) return
+
     // Nested select: inquiries -> inquiry_items -> inventory(title)
     supabase
       .from("inquiries")

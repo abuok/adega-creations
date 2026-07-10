@@ -16,6 +16,12 @@ export const supabase = isDemoMode
   ? null 
   : createClient(supabaseUrl!, supabaseKey!);
 
+// Client-side Supabase instance for use in browser components
+export const createBrowserClient = () => {
+  if (isDemoMode) return null;
+  return createClient(supabaseUrl!, supabaseKey!);
+};
+
 // ─────────────────────────────────────────────────────────────
 // TypeScript types matching the database schema exactly
 // ─────────────────────────────────────────────────────────────
@@ -26,6 +32,8 @@ export type InventoryItem = {
   description: string | null;
   image_url: string | null;
   status: 'Available' | 'Reserved' | 'Sold';
+  stock_status: 'In Stock' | 'Limited' | 'Out of Stock';
+  stock_quantity: number;
   created_at: string;
 };
 
@@ -41,6 +49,7 @@ export type Inquiry = {
 export type InquiryItem = {
   inquiry_id: string;
   item_id: string;
+  quantity: number;
 };
 
 // Extended type used in the admin inbox view

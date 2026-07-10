@@ -1,11 +1,13 @@
 "use client"
 // app/admin/upload/page.tsx
 import { useState } from "react"
-import { supabase } from "@/lib/supabase"
+import { createBrowserClient } from "@/lib/supabase"
 
 export default function UploadPage() {
   const [title, setTitle] = useState("")
   const [description, setDescription] = useState("")
+  const [stockStatus, setStockStatus] = useState<"In Stock" | "Limited" | "Out of Stock">("In Stock")
+  const [stockQuantity, setStockQuantity] = useState(1)
   const [file, setFile] = useState<File | null>(null)
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<string | null>(null)
@@ -13,6 +15,12 @@ export default function UploadPage() {
   async function handleUpload(e: React.FormEvent) {
     e.preventDefault()
     if (!file) return
+
+    const supabase = createBrowserClient()
+    if (!supabase) {
+      setMsg("Database connection not available.")
+      return
+    }
 
     // Guardrails: images only, max 5 MB.
     if (!file.type.startsWith("image/")) {
@@ -49,6 +57,8 @@ export default function UploadPage() {
       title,
       description,
       image_url: pub.publicUrl,
+      stock_status: stockStatus,
+      stock_quantity: stockQuantity,
     })
 
     if (insErr) {
@@ -57,6 +67,8 @@ export default function UploadPage() {
       setMsg("Added! It is now live in the gallery.")
       setTitle("")
       setDescription("")
+      setStockStatus("In Stock")
+      setStockQuantity(1)
       setFile(null)
       ;(e.target as HTMLFormElement).reset()
     }
@@ -113,6 +125,34 @@ export default function UploadPage() {
               rows={4}
               className="w-full rounded-lg border border-bronze/30 px-4 py-3 font-jost focus:border-bronze focus:ring-2 focus:ring-bronze/20 outline-none transition-all resize-none"
             />
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block font-jost text-xs tracking-wider uppercase text-obsidian/60 mb-2">
+                Stock Status
+              </label>
+              <select
+                value={stockStatus}
+                onChange={(e) => setStockStatus(e.target.value as "In Stock" | "Limited" | "Out of Stock")}
+                className="w-full rounded-lg border border-bronze/30 px-4 py-3 font-jost focus:border-bronze focus:ring-2 focus:ring-bronze/20 outline-none transition-all"
+              >
+                <option value="In Stock">In Stock</option>
+                <option value="Limited">Limited</option>
+                <option value="Out of Stock">Out of Stock</option>
+              </select>
+            </div>
+            <div>
+              <label className="block font-jost text-xs tracking-wider uppercase text-obsidian/60 mb-2">
+                Stock Quantity
+              </label>
+              <input
+                type="number"
+                min="1"
+                value={stockQuantity}
+                onChange={(e) => setStockQuantity(Math.max(1, parseInt(e.target.value) || 1))}
+                className="w-full rounded-lg border border-bronze/30 px-4 py-3 font-jost focus:border-bronze focus:ring-2 focus:ring-bronze/20 outline-none transition-all"
+              />
+            </div>
           </div>
           {msg && (
             <div className={`p-4 rounded-lg font-jost text-sm ${msg.includes('Added') ? 'bg-patina/10 text-patina' : 'bg-royalpurple/10 text-royalpurple'}`}>

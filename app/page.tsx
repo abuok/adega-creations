@@ -10,6 +10,7 @@ import type { InventoryItem } from '@/lib/supabase';
 import InventoryCard from '@/components/InventoryCard';
 import CartButton from '@/components/CartButton';
 import InquiryLink from '@/components/InquiryLink';
+import CatalogClient from '@/components/CatalogClient';
 
 // Revalidate the page every 60 seconds (ISR)
 export const revalidate = 60;
@@ -102,17 +103,17 @@ export default async function CatalogPage() {
         border-b border-bronze/30
         shadow-premium
       ">
-        <div className="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 sm:px-5 py-3 sm:py-4 flex items-center justify-between">
           <div className="animate-fade-in">
-            <p className="font-jost text-xs tracking-[0.3em] uppercase text-agedgold mb-1">
+            <p className="font-jost text-[10px] sm:text-xs tracking-[0.3em] uppercase text-agedgold mb-0.5 sm:mb-1">
               Adega Creations
             </p>
-            <h1 className="font-cormorant text-3xl font-light text-parchment leading-none tracking-wide">
+            <h1 className="font-cormorant text-2xl sm:text-3xl font-light text-parchment leading-none tracking-wide">
               The Catalog
             </h1>
           </div>
-          <div className="flex items-center gap-6 animate-fade-in delay-200">
-            <p className="hidden sm:block font-jost text-xs text-parchment/70 tracking-wider">
+          <div className="flex items-center gap-3 sm:gap-6 animate-fade-in delay-200">
+            <p className="hidden sm:block font-jost text-xs text-parchment tracking-wider">
               Select items · Submit inquiry · Receive quote
             </p>
             <InquiryLink />
@@ -129,57 +130,61 @@ export default async function CatalogPage() {
       )}
 
       {/* ── Hero blurb ─────────────────────────────────── */}
-      <section className="max-w-6xl mx-auto px-5 pt-20 pb-12 animate-slide-up">
-        <div className="max-w-4xl">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="h-px w-16 bg-bronze" />
-            <span className="font-jost text-xs tracking-[0.4em] uppercase text-bronze">
+      <section className="max-w-6xl mx-auto px-4 sm:px-5 pt-16 sm:pt-20 pb-8 sm:pb-12 animate-slide-up relative min-h-[80vh]" style={{
+        backgroundColor: '#e8d5b7'
+      }}>
+        <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/65 to-white/70" />
+        
+        <div className="max-w-4xl relative z-10">
+          <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+            <div className="h-px w-12 sm:w-16 bg-bronze" />
+            <span className="font-jost text-[10px] sm:text-xs tracking-[0.4em] uppercase text-bronze">
               Where History Lives
             </span>
             <div className="h-px flex-1 bg-bronze/30" />
           </div>
-          <h2 className="font-cormorant text-6xl sm:text-7xl font-light text-obsidian leading-tight mb-8">
+          <h2 className="font-cormorant text-4xl sm:text-6xl lg:text-7xl font-light text-obsidian leading-tight mb-6 sm:mb-8">
             Guardians of <br />
             <span className="text-agedgold italic">Timeless Beauty</span>
           </h2>
-          <p className="font-cormorant text-2xl text-obsidian/80 leading-relaxed max-w-2xl mb-6 italic">
+          <p className="font-cormorant text-xl sm:text-2xl text-obsidian/80 leading-relaxed max-w-2xl mb-4 sm:mb-6 italic">
             "Every artifact holds within it the whispers of those who came before — 
             the hands that shaped it, the lives it touched, the stories it witnessed."
           </p>
-          <p className="font-jost text-base text-obsidian/60 leading-relaxed max-w-xl mb-10">
+          <p className="font-jost text-sm sm:text-base text-obsidian/60 leading-relaxed max-w-xl mb-6 sm:mb-10">
             We curate not merely objects, but fragments of human history — each piece a bridge 
             across centuries, carrying the patina of time and the silent poetry of vanished worlds. 
             From the sun-baked terracotta of ancient civilizations to the cool elegance of bronze 
             forged in imperial workshops, our collection represents the tangible legacy of human 
             creativity and spiritual devotion.
           </p>
-          <div className="flex flex-wrap items-center gap-8">
-            <div className="flex items-center gap-3">
-              <div className="w-3 h-3 rounded-full bg-terracotta animate-pulse" />
+          <div className="flex flex-wrap items-center gap-4 sm:gap-8">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-terracotta animate-pulse" />
               <div>
-                <span className="font-jost text-lg font-semibold text-obsidian">
+                <span className="font-jost text-base sm:text-lg font-semibold text-obsidian">
                   {items.length}
                 </span>
-                <span className="font-jost text-sm text-obsidian/60 ml-1">
+                <span className="font-jost text-xs sm:text-sm text-obsidian/60 ml-1">
                   {items.length === 1 ? 'Treasure Awaiting' : 'Treasures Awaiting'}
                 </span>
               </div>
             </div>
-            <div className="h-px w-20 bg-bronze/30" />
-            <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 text-bronze" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="h-px w-12 sm:w-20 bg-bronze/30" />
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <svg className="w-4 h-4 sm:w-5 sm:h-5 text-bronze" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span className="font-jost text-sm tracking-wider text-obsidian/60 uppercase">
+              <span className="font-jost text-[10px] sm:text-sm tracking-wider text-obsidian/60 uppercase">
                 Global Artistry
               </span>
             </div>
-            <div className="h-px w-20 bg-bronze/30" />
-            <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 text-patina" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="h-px w-12 sm:w-20 bg-bronze/30" />
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <svg className="w-4 h-4 sm:w-5 sm:h-5 text-patina" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
-              <span className="font-jost text-sm tracking-wider text-obsidian/60 uppercase">
+              <span className="font-jost text-[10px] sm:text-sm tracking-wider text-obsidian/60 uppercase">
                 Provenance Assured
               </span>
             </div>
@@ -188,8 +193,12 @@ export default async function CatalogPage() {
       </section>
 
       {/* ── Philosophy Section ─────────────────────────── */}
-      <section className="max-w-6xl mx-auto px-5 py-16">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+      <section className="max-w-6xl mx-auto px-5 py-16 relative" style={{
+        backgroundColor: '#e4d3b5'
+      }}>
+        <div className="absolute inset-0 bg-gradient-to-r from-white/70 via-white/65 to-white/70" />
+        
+        <div className="grid md:grid-cols-2 gap-12 items-center relative z-10">
           <div className="animate-fade-in delay-200">
             <div className="flex items-center gap-3 mb-6">
               <div className="h-px w-12 bg-bronze" />
@@ -251,7 +260,7 @@ export default async function CatalogPage() {
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-lg bg-terracotta/10 flex items-center justify-center flex-shrink-0">
                     <svg className="w-5 h-5 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0h0z" />
                     </svg>
                   </div>
                   <div>
@@ -267,8 +276,12 @@ export default async function CatalogPage() {
       </section>
 
       {/* ── Masonry Gallery ────────────────────────────── */}
-      <main className="max-w-6xl mx-auto px-5 pb-24">
-        <div className="text-center mb-12 animate-fade-in">
+      <main className="max-w-6xl mx-auto px-5 pb-24 relative" style={{
+        backgroundColor: '#e0cfb0'
+      }}>
+        <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/65 to-white/70" />
+        
+        <div className="text-center mb-12 animate-fade-in relative z-10">
           <div className="flex items-center justify-center gap-4 mb-6">
             <div className="h-px w-24 bg-bronze" />
             <span className="font-jost text-xs tracking-[0.4em] uppercase text-bronze">
@@ -286,44 +299,19 @@ export default async function CatalogPage() {
           </p>
         </div>
 
-        {items.length === 0 ? (
-          <div className="text-center py-24 animate-fade-in">
-            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-parchment flex items-center justify-center">
-              <svg className="w-10 h-10 text-bronze/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <p className="font-cormorant text-3xl text-obsidian/40 mb-2">
-              The Gallery Rests
-            </p>
-            <p className="font-jost text-base text-obsidian/50">
-              New treasures are being prepared for your discovery.
-            </p>
-          </div>
-        ) : (
-          /*
-           * CSS Columns masonry layout.
-           * - 1 column on mobile
-           * - 2 columns from sm (640px)
-           * - 3 columns from lg (1024px)
-           * break-inside-avoid on each card prevents mid-card column breaks.
-           */
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6">
-            {items.map((item, index) => (
-              <div key={item.id} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                <InventoryCard item={item} />
-              </div>
-            ))}
-          </div>
-        )}
+        <CatalogClient items={items} />
       </main>
 
       {/* ── Sticky floating cart button (client component) */}
       <CartButton />
 
       {/* ── Footer ────────────────────────────────────── */}
-      <footer className="bg-obsidian text-parchment py-16 mt-20">
-        <div className="max-w-6xl mx-auto px-5">
+      <footer className="text-parchment py-16 mt-20 relative" style={{
+        backgroundColor: '#5c3d2e'
+      }}>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/20 to-black/30" />
+        
+        <div className="max-w-6xl mx-auto px-5 relative z-10">
           <div className="grid md:grid-cols-3 gap-12 mb-12">
             <div>
               <p className="font-cormorant text-3xl text-agedgold mb-3">Adega Creations</p>
