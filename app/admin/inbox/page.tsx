@@ -10,7 +10,7 @@ type InboxRow = {
   delivery_location: string | null
   status: string
   created_at: string
-  inquiry_items: { inventory: { title: string } | null }[]
+  inquiry_items: { inventory: { title: string }[] }[]
 }
 
 export default function InboxPage() {
@@ -106,7 +106,7 @@ export default function InboxPage() {
                   {r.inquiry_items.map((ii, idx) => (
                     <li key={idx} className="flex items-center gap-2 text-sm text-obsidian font-jost">
                       <div className="w-1.5 h-1.5 rounded-full bg-bronze" />
-                      {ii.inventory?.title ?? "Item removed"}
+                      {ii.inventory?.[0]?.title ?? "Item removed"}
                     </li>
                   ))}
                 </ul>
