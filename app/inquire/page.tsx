@@ -63,6 +63,18 @@ export default function InquirePage() {
       return
     }
 
+    // 3) Send email notification
+    try {
+      await fetch('/api/send-inquiry-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, location, items })
+      })
+    } catch (emailErr) {
+      console.error("Email notification failed:", emailErr)
+      // Don't fail the submission if email fails
+    }
+
     clearCart()
     setDone(true)
     setSubmitting(false)
