@@ -2,7 +2,7 @@
 // app/admin/login/page.tsx
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { supabase } from "@/lib/supabase"
+import { createBrowserClient } from "@/lib/supabase"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -13,6 +13,11 @@ export default function LoginPage() {
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault()
     setError(null)
+    const supabase = createBrowserClient()
+    if (!supabase) {
+      setError("Supabase client not initialized")
+      return
+    }
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) setError(error.message)
     else router.replace("/admin/inbox")
