@@ -18,8 +18,8 @@ export default function LoginPage() {
       setError("Supabase client not initialized")
       return
     }
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) setError(error.message)
+    const { error: authError } = await supabase.auth.signInWithPassword({ email, password })
+    if (authError) setError(authError.message)
     else router.replace("/admin/inbox")
   }
 
