@@ -44,3 +44,6 @@ Thumbs.db
 # Cache
 .cache/
 .parcel-cache/
+
+# Build artifacts
+mnt/
