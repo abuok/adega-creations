@@ -4,9 +4,9 @@
 // and applies global fonts + base Tailwind styles.
 // ─────────────────────────────────────────────────────────────
 
+import React from 'react';
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Jost } from 'next/font/google';
-import { Analytics } from '@vercel/analytics/next';
 import { RfqCartProvider } from '@/context/RfqCartContext';
 import './globals.css';
 
@@ -42,7 +42,6 @@ export default function RootLayout({
         <RfqCartProvider>
           {children}
         </RfqCartProvider>
-        <Analytics />
       </body>
     </html>
   );
