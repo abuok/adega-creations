@@ -47,7 +47,7 @@ export default async function CatalogPage() {
               Adega Creations
             </p>
             <h1 className="font-cormorant text-xl sm:text-2xl font-light text-obsidian leading-none tracking-wide">
-              Kenyan Craftsmanship
+              African Craftsmanship
             </h1>
           </div>
           <div className="flex items-center gap-4 sm:gap-6">
@@ -71,16 +71,16 @@ export default async function CatalogPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-20">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="font-cormorant text-5xl sm:text-6xl lg:text-8xl font-light text-obsidian leading-tight mb-6">
-              Authentic Kenyan <br />
+              Authentic African <br />
               <span className="text-agedgold italic">Craftsmanship</span>
             </h1>
             
             <p className="font-cormorant text-xl sm:text-2xl lg:text-3xl text-obsidian/80 leading-relaxed max-w-3xl mx-auto mb-8">
-              Discover handcrafted beaded stools, traditional home décor, and authentic African art
+              Discover authentic African art, African home décor, handcrafted beaded stools and more
             </p>
             
             <p className="font-jost text-base sm:text-lg text-obsidian/60 leading-relaxed max-w-2xl mx-auto mb-12">
-              Each piece tells a story of Kenyan artistry and cultural heritage. Browse inventory, check stock availability, and place orders online.
+              Each piece tells a story of African artistry and cultural heritage. Browse inventory, check stock availability, and place orders online.
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -128,17 +128,17 @@ export default async function CatalogPage() {
                 Cultural Preservation & <span className="text-agedgold italic">Artisanal Quality</span>
               </h2>
               <p className="font-jost text-base text-obsidian/70 leading-relaxed mb-6">
-                We serve international tourists and diaspora Kenyans ages 25–55 seeking authentic cultural souvenirs and home décor, as well as interior designers and boutique retailers sourcing wholesale pieces.
+                We serve international tourists and diaspora Africans ages 25–55 seeking authentic cultural souvenirs and home décor, as well as interior designers and boutique retailers sourcing wholesale pieces.
               </p>
               <p className="font-jost text-base text-obsidian/70 leading-relaxed">
-                Supporting local Nairobi artisans — providing detailed product specs, bulk pricing, and reliable stock information for those motivated by cultural preservation and unique artisanal quality.
+                Supporting local African artisans — providing detailed product specs, bulk pricing, and reliable stock information for those motivated by cultural preservation and unique artisanal quality.
               </p>
             </div>
             <div>
               <div className="grid grid-cols-2 gap-6">
                 <div className="bg-white p-8 rounded-2xl shadow-lg border border-bronze/10 hover:shadow-xl transition-shadow">
                   <h3 className="font-cormorant text-xl font-semibold text-obsidian mb-2">Global Reach</h3>
-                  <p className="font-jost text-sm text-obsidian/60">Delivered worldwide from Nairobi</p>
+                  <p className="font-jost text-sm text-obsidian/60">Delivered worldwide from Africa</p>
                 </div>
                 <div className="bg-white p-8 rounded-2xl shadow-lg border border-bronze/10 hover:shadow-xl transition-shadow">
                   <h3 className="font-cormorant text-xl font-semibold text-obsidian mb-2">Authentic Quality</h3>
@@ -162,7 +162,7 @@ export default async function CatalogPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-light text-obsidian mb-6">
-              Authentic Kenyan <span className="italic text-agedgold">Handicrafts</span>
+              Authentic African <span className="italic text-agedgold">Handicrafts</span>
             </h2>
             <p className="font-jost text-base text-obsidian/60 max-w-2xl mx-auto">
               Browse inventory, check stock availability, and place orders online for unique artisanal pieces
@@ -181,7 +181,7 @@ export default async function CatalogPage() {
             <div>
               <p className="font-cormorant text-3xl text-obsidian mb-3">Adega Creations</p>
               <p className="font-jost text-sm text-obsidian/60 tracking-wide leading-relaxed">
-                Authentic Kenyan handicrafts and beaded traditional pieces, serving international collectors and cultural enthusiasts.
+                Authentic African handicrafts and beaded traditional pieces, serving international collectors and cultural enthusiasts.
               </p>
             </div>
             
